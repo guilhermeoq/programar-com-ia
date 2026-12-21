@@ -26,7 +26,7 @@ const { theme, toggleTheme } = useTheme()
         aria-label="Início — Guia de Programação com IA"
       >
         <span class="brand__dot" aria-hidden="true"></span>
-        <span class="brand__text">Programação<span class="brand__sub"> s· Assistida por IA</span></span>
+        <span class="brand__text">Programação<span class="brand__sub"> · Assistida por IA</span></span>
       </button>
 
       <nav class="nav" aria-label="Navegação principal">
