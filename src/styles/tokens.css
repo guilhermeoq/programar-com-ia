@@ -1,0 +1,152 @@
+:root,
+[data-theme='light'] {
+  --bg-canvas: #fafafa;
+  --bg-surface: #ffffff;
+  --bg-subtle: #f4f4f5;
+  --bg-elevated: #ffffff;
+  --bg-code: #f8f9fb;
+  --bg-code-header: #f1f3f5;
+  --bg-prompt: #f8f9ff;
+  --bg-prompt-header: #eef1ff;
+
+  --border-subtle: #e4e4e7;
+  --border-strong: #d4d4d8;
+  --border-prompt: #d8dffb;
+
+  --text-primary: #18181b;
+  --text-secondary: #52525b;
+  --text-muted: #71717a;
+  --text-inverse: #fafafa;
+
+  --accent: #3b49df;
+  --accent-hover: #2f3cc7;
+  --accent-soft: rgba(59, 73, 223, 0.08);
+  --accent-soft-strong: rgba(59, 73, 223, 0.14);
+
+  --status-done: #059669;
+  --status-done-bg: rgba(5, 150, 105, 0.1);
+  --status-done-border: rgba(5, 150, 105, 0.35);
+
+  --status-progress: #d97706;
+  --status-progress-bg: rgba(217, 119, 6, 0.1);
+  --status-progress-border: rgba(217, 119, 6, 0.35);
+
+  --roadmap-line: #d4d4d8;
+  --roadmap-spine: #a1a1aa;
+  --roadmap-node-core-bg: #18181b;
+  --roadmap-node-core-text: #fafafa;
+  --roadmap-node-core-border: #18181b;
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.04);
+  --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.06);
+  --shadow-lg: 0 16px 40px rgba(0, 0, 0, 0.12);
+  --backdrop: rgba(24, 24, 27, 0.35);
+  --header-bg: rgba(250, 250, 250, 0.84);
+}
+
+[data-theme='dark'] {
+  --bg-canvas: #0b0c0f;
+  --bg-surface: #12141a;
+  --bg-subtle: #181b23;
+  --bg-elevated: #161922;
+  --bg-code: #0f1117;
+  --bg-code-header: #161923;
+  --bg-prompt: #111420;
+  --bg-prompt-header: #171c2e;
+
+  --border-subtle: #232734;
+  --border-strong: #32384a;
+  --border-prompt: #283052;
+
+  --text-primary: #f4f4f6;
+  --text-secondary: #a1a6b4;
+  --text-muted: #72788a;
+  --text-inverse: #0b0c0f;
+
+  --accent: #818cf8;
+  --accent-hover: #9ba4fb;
+  --accent-soft: rgba(129, 140, 248, 0.12);
+  --accent-soft-strong: rgba(129, 140, 248, 0.2);
+
+  --status-done: #34d399;
+  --status-done-bg: rgba(52, 211, 153, 0.12);
+  --status-done-border: rgba(52, 211, 153, 0.35);
+
+  --status-progress: #fbbf24;
+  --status-progress-bg: rgba(251, 191, 36, 0.12);
+  --status-progress-border: rgba(251, 191, 36, 0.38);
+
+  --roadmap-line: #2d3345;
+  --roadmap-spine: #475069;
+  --roadmap-node-core-bg: #f4f4f6;
+  --roadmap-node-core-text: #0b0c0f;
+  --roadmap-node-core-border: #f4f4f6;
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.25);
+  --shadow-md: 0 6px 20px rgba(0, 0, 0, 0.35);
+  --shadow-lg: 0 20px 50px rgba(0, 0, 0, 0.55);
+  --backdrop: rgba(0, 0, 0, 0.62);
+  --header-bg: rgba(11, 12, 15, 0.84);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-size: 16px;
+  line-height: 1.65;
+  color: var(--text-primary);
+  background-color: var(--bg-canvas);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  scroll-behavior: smooth;
+  scroll-padding-top: 84px;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  transition: background-color 0.18s ease, color 0.18s ease;
+}
+
+button,
+input,
+textarea {
+  font-family: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+code,
+pre,
+.mono {
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+::selection {
+  background: var(--accent-soft-strong);
+  color: var(--text-primary);
+}
