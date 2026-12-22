@@ -1,5 +1,6 @@
 :root,
 [data-theme='light'] {
+  --header-height: 58px;
   --bg-canvas: #fafafa;
   --bg-surface: #ffffff;
   --bg-subtle: #f4f4f5;
@@ -104,7 +105,13 @@ html {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   scroll-behavior: smooth;
-  scroll-padding-top: 84px;
+  scroll-padding-top: calc(var(--header-height) + 24px);
+}
+
+@media (max-width: 680px) {
+  :root {
+    --header-height: 98px;
+  }
 }
 
 body {

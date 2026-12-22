@@ -93,7 +93,8 @@ const { theme, toggleTheme } = useTheme()
   position: sticky;
   top: 0;
   z-index: 40;
-  height: 58px;
+  width: 100%;
+  min-height: var(--header-height);
   background: var(--header-bg);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
@@ -102,7 +103,7 @@ const { theme, toggleTheme } = useTheme()
 
 .header__inner {
   max-width: 1240px;
-  height: 100%;
+  min-height: var(--header-height);
   margin: 0 auto;
   padding: 0 1.25rem;
   display: flex;
@@ -115,6 +116,7 @@ const { theme, toggleTheme } = useTheme()
   display: inline-flex;
   align-items: center;
   gap: 0.55rem;
+  min-width: 0;
   border: 0;
   background: transparent;
   padding: 0.25rem 0;
@@ -125,9 +127,15 @@ const { theme, toggleTheme } = useTheme()
   white-space: nowrap;
 }
 
+.brand__text {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
 .brand__dot {
   width: 9px;
   height: 9px;
+  flex-shrink: 0;
   border-radius: 3px;
   background: var(--accent);
   display: inline-block;
@@ -146,11 +154,13 @@ const { theme, toggleTheme } = useTheme()
   background: var(--bg-subtle);
   border: 1px solid var(--border-subtle);
   gap: 2px;
+  flex-shrink: 0;
 }
 
 .nav__item {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 0.4rem;
   padding: 0.36rem 0.82rem;
   border: 0;
@@ -159,6 +169,7 @@ const { theme, toggleTheme } = useTheme()
   color: var(--text-secondary);
   font-size: 0.84rem;
   font-weight: 500;
+  white-space: nowrap;
   transition: background-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
 }
 
@@ -176,11 +187,13 @@ const { theme, toggleTheme } = useTheme()
   display: flex;
   align-items: center;
   gap: 0.5rem;
+  flex-shrink: 0;
 }
 
 .search-trigger {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 0.45rem;
   height: 34px;
   padding: 0 0.65rem;
@@ -211,6 +224,7 @@ const { theme, toggleTheme } = useTheme()
 .icon-btn {
   width: 34px;
   height: 34px;
+  flex-shrink: 0;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -226,21 +240,73 @@ const { theme, toggleTheme } = useTheme()
   color: var(--text-primary);
 }
 
-@media (max-width: 720px) {
+@media (max-width: 860px) {
   .brand__sub,
   .search-trigger__label,
   .search-trigger__kbd {
     display: none;
   }
 
+  .search-trigger {
+    width: 34px;
+    padding: 0;
+  }
+
   .header__inner {
-    padding: 0 0.8rem;
-    gap: 0.5rem;
+    padding: 0 0.9rem;
+    gap: 0.65rem;
+  }
+}
+
+@media (max-width: 680px) {
+  .header__inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    row-gap: 0.5rem;
+    column-gap: 0.5rem;
+    padding: 0.55rem 0.85rem 0.6rem;
+  }
+
+  .brand {
+    grid-column: 1;
+    grid-row: 1;
+    font-size: 0.9rem;
+  }
+
+  .brand__sub {
+    display: inline;
+  }
+
+  .actions {
+    grid-column: 2;
+    grid-row: 1;
+    gap: 0.4rem;
+  }
+
+  .nav {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
   .nav__item {
-    padding: 0.34rem 0.6rem;
+    width: 100%;
+    padding: 0.38rem 0.45rem;
     font-size: 0.8rem;
+  }
+}
+
+@media (max-width: 390px) {
+  .brand__sub {
+    display: none;
+  }
+
+  .nav__item {
+    gap: 0.3rem;
+    font-size: 0.78rem;
   }
 }
 </style>

@@ -333,7 +333,7 @@ onBeforeUnmount(() => {
 
 .reading-bar {
   position: fixed;
-  top: 58px;
+  top: var(--header-height);
   left: 0;
   right: 0;
   height: 2px;

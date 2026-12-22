@@ -412,6 +412,8 @@ function handleOpenInGuide(sectionId: string) {
 .filter-group {
   display: inline-flex;
   align-items: center;
+  flex-wrap: wrap;
+  max-width: 100%;
   gap: 0.25rem;
   padding: 2px;
   border-radius: 8px;
